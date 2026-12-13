@@ -1,0 +1,1654 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700;800&display=swap');
+
+:root {
+  font-family: 'DM Sans', sans-serif;
+  color: #f8f5ed;
+  background: #071b18;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  scroll-behavior: smooth;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-width: 320px;
+  background: #071b18;
+  overflow-x: hidden;
+}
+
+button, input {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.snow-container {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 20;
+}
+
+.snowflake {
+  position: absolute;
+  top: -25px;
+  color: white;
+  opacity: 0.7;
+}
+
+/* NAVBAR */
+
+.navbar {
+  height: 78px;
+  padding: 0 7%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: rgba(7, 27, 24, 0.94);
+  border-bottom: 1px solid rgba(215, 183, 122, 0.16);
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  backdrop-filter: blur(15px);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: 'Playfair Display', serif;
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.brand span:last-child {
+  color: #d7b77a;
+}
+
+.brand-icon {
+  color: #d7b77a;
+  display: flex;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 27px;
+}
+
+.nav-links > a {
+  color: #c5d0c9;
+  font-size: 13px;
+  transition: 0.3s;
+}
+
+.nav-links > a:hover,
+.nav-links > a.active {
+  color: #e2c486;
+}
+
+.nav-links .nav-surprise {
+  background: #bd3746;
+  color: white;
+  padding: 11px 17px;
+  border-radius: 30px;
+}
+
+.nav-links .nav-surprise:hover {
+  background: #d84a59;
+  color: white;
+}
+
+.menu-toggle {
+  display: none;
+  background: transparent;
+  color: white;
+  border: 0;
+}
+
+/* BUTTONS */
+
+.primary-btn,
+.secondary-btn {
+  border: 0;
+  border-radius: 30px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 14px 25px;
+  font-weight: 700;
+  transition: 0.3s;
+}
+
+.primary-btn {
+  background: #d7b77a;
+  color: #15251e;
+  box-shadow: 0 8px 25px rgba(215, 183, 122, 0.16);
+}
+
+.primary-btn:hover {
+  background: #f0d49d;
+  transform: translateY(-3px);
+  box-shadow: 0 12px 30px rgba(215, 183, 122, 0.25);
+}
+
+.secondary-btn {
+  background: transparent;
+  color: #e7c98f;
+  border: 1px solid #d7b77a;
+}
+
+.secondary-btn:hover {
+  background: #d7b77a;
+  color: #071b18;
+}
+
+/* HOME HERO */
+
+.hero {
+  min-height: 620px;
+  padding: 90px 10%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 50px;
+  background:
+    radial-gradient(ellipse at 75% 50%, rgba(39, 112, 76, 0.25), transparent 45%),
+    linear-gradient(135deg, #071b18, #102f25 65%, #071b18);
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-content {
+  max-width: 600px;
+  z-index: 2;
+}
+
+.eyebrow,
+.section-label {
+  color: #d7b77a;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 2.5px;
+}
+
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-bottom: 25px;
+}
+
+.hero h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(45px, 6vw, 76px);
+  line-height: 1.12;
+  margin-bottom: 24px;
+}
+
+.hero h1 span {
+  display: block;
+  color: #d7b77a;
+  font-style: italic;
+}
+
+.hero-content > p {
+  color: #bdcbc2;
+  line-height: 1.9;
+  max-width: 490px;
+  margin-bottom: 32px;
+  font-size: 16px;
+}
+
+.hero-note {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: #d7b77a;
+  font-size: 12px;
+  margin-top: 27px;
+}
+
+.hero-gift {
+  position: relative;
+  width: 350px;
+  height: 350px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.gift-glow {
+  position: absolute;
+  width: 290px;
+  height: 290px;
+  border-radius: 50%;
+  background: rgba(215, 183, 122, 0.13);
+  filter: blur(35px);
+}
+
+.gift-emoji {
+  font-size: 190px;
+  filter: drop-shadow(0 25px 30px rgba(0, 0, 0, 0.35));
+  z-index: 1;
+}
+
+.gift-sparkle {
+  position: absolute;
+  color: #e5c57f;
+  font-size: 32px;
+}
+
+.sparkle-one {
+  top: 35px;
+  right: 30px;
+}
+
+.sparkle-two {
+  bottom: 75px;
+  left: 5px;
+}
+
+.gift-caption {
+  position: absolute;
+  bottom: 15px;
+  color: #d7b77a;
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+}
+
+/* HOME FEATURE SECTION */
+
+.welcome-section,
+.page-container {
+  padding: 90px 8%;
+}
+
+.welcome-section {
+  background: #0a211b;
+}
+
+.section-heading {
+  text-align: center;
+  margin: 0 auto 55px;
+  max-width: 720px;
+}
+
+.section-heading h1,
+.section-heading h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(30px, 4vw, 43px);
+  margin: 15px 0;
+}
+
+.section-heading p {
+  color: #aebdb3;
+  line-height: 1.8;
+}
+
+.feature-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+  max-width: 1150px;
+  margin: auto;
+}
+
+.feature-card {
+  padding: 32px;
+  background: #102d23;
+  border: 1px solid rgba(215, 183, 122, 0.14);
+  border-radius: 18px;
+  transition: 0.3s;
+}
+
+.feature-card:hover {
+  transform: translateY(-7px);
+  border-color: #d7b77a;
+  background: #15392c;
+}
+
+.feature-icon {
+  font-size: 38px;
+  margin-bottom: 18px;
+}
+
+.feature-card h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 22px;
+  margin-bottom: 12px;
+}
+
+.feature-card p {
+  color: #aebdb3;
+  font-size: 13px;
+  line-height: 1.8;
+  min-height: 48px;
+}
+
+.feature-card > span {
+  color: #d7b77a;
+  font-size: 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 22px;
+  font-weight: 700;
+}
+
+/* COMMON PAGE */
+
+.page-container {
+  min-height: 75vh;
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(39, 112, 76, 0.15), transparent 50%),
+    #071b18;
+}
+
+.page-heading {
+  margin-bottom: 55px;
+  padding-top: 15px;
+}
+
+.page-heading h1 {
+  color: #f8f5ed;
+}
+
+.centered-page {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.small-note {
+  margin-top: 25px;
+  color: #aebdb3;
+  font-size: 13px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+/* GIFT GRID */
+
+.gift-grid {
+  width: 100%;
+  max-width: 1050px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px;
+}
+
+.gift-card {
+  background: #102d23;
+  border: 1px solid rgba(215, 183, 122, 0.15);
+  border-radius: 18px;
+  color: white;
+  padding: 28px 15px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transition: 0.3s;
+}
+
+.gift-card:hover {
+  border-color: #d7b77a;
+  background: #16382b;
+}
+
+.gift-box {
+  width: 130px;
+  height: 115px;
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 8px;
+  margin-bottom: 20px;
+  box-shadow: 0 12px 25px rgba(0, 0, 0, 0.25);
+}
+
+.gift-box::before {
+  content: "";
+  position: absolute;
+  width: 24px;
+  height: 100%;
+  background: #f0cf65;
+}
+
+.gift-box::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  width: 100%;
+  height: 20px;
+  background: rgba(255, 255, 255, 0.18);
+}
+
+.gift-box.red { background: #c93449; }
+.gift-box.gold { background: #b88a38; }
+.gift-box.green { background: #268252; }
+.gift-box.blue { background: #3978a4; }
+.gift-box.purple { background: #7852a0; }
+.gift-box.pink { background: #d76a8c; }
+
+.gift-box-emoji {
+  position: relative;
+  z-index: 2;
+  font-size: 48px;
+  filter: drop-shadow(0 5px 5px rgba(0,0,0,0.2));
+}
+
+.gift-bow {
+  position: absolute;
+  z-index: 3;
+  top: -27px;
+  font-size: 32px;
+}
+
+.gift-card h3 {
+  font-family: 'Playfair Display', serif;
+  margin-bottom: 10px;
+}
+
+.open-label {
+  color: #d7b77a;
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  font-weight: 700;
+}
+
+/* MODAL */
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: rgba(0, 0, 0, 0.75);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+.gift-modal {
+  width: 100%;
+  max-width: 440px;
+  background: #12372a;
+  border: 1px solid #d7b77a;
+  border-radius: 25px;
+  padding: 45px 35px;
+  text-align: center;
+  position: relative;
+  box-shadow: 0 20px 70px rgba(0, 0, 0, 0.4);
+}
+
+.modal-close {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  color: white;
+  background: transparent;
+  border: 0;
+}
+
+.modal-emoji {
+  font-size: 60px;
+  margin-bottom: 15px;
+}
+
+.modal-sparkle {
+  color: #d7b77a;
+  margin-bottom: 12px;
+}
+
+.gift-modal h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 28px;
+  margin-bottom: 15px;
+}
+
+.gift-modal p {
+  color: #c5d0c9;
+  line-height: 1.8;
+  margin-bottom: 25px;
+}
+
+/* WISHES */
+
+.wish-card,
+.joke-card,
+.surprise-result,
+.personal-greeting {
+  width: 100%;
+  max-width: 620px;
+  padding: 55px 40px;
+  border-radius: 25px;
+  background: linear-gradient(145deg, #12392b, #0e2b22);
+  border: 1px solid rgba(215, 183, 122, 0.35);
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 20px 55px rgba(0, 0, 0, 0.2);
+}
+
+.wish-decoration {
+  font-size: 48px;
+  margin-bottom: 20px;
+}
+
+.wish-sparkle,
+.wish-heart {
+  color: #d7b77a;
+  margin: 20px auto;
+}
+
+.wish-card h2,
+.joke-card h2,
+.surprise-result h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 32px;
+  margin: 20px 0;
+}
+
+.wish-card p,
+.surprise-result p {
+  color: #d0dbd3;
+  line-height: 1.9;
+  font-size: 16px;
+}
+
+.wish-heart {
+  margin-bottom: 0;
+}
+
+/* JOKES */
+
+.joke-card {
+  max-width: 650px;
+  margin-bottom: 28px;
+}
+
+.joke-icon {
+  color: #d7b77a;
+  margin-bottom: 22px;
+}
+
+.joke-card h2 {
+  font-size: 27px;
+  line-height: 1.5;
+  margin: 30px 0;
+}
+
+.joke-answer {
+  margin: 25px 0 10px;
+  padding: 20px;
+  background: rgba(215, 183, 122, 0.1);
+  border-radius: 15px;
+}
+
+.joke-answer span {
+  color: #d7b77a;
+  font-size: 12px;
+}
+
+.joke-answer h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 25px;
+  margin-top: 10px;
+}
+
+/* CARDS */
+
+.cards-grid {
+  width: 100%;
+  max-width: 1050px;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 30px;
+}
+
+.card-scene {
+  perspective: 1000px;
+  min-height: 300px;
+}
+
+.christmas-card {
+  width: 100%;
+  height: 300px;
+  border: 0;
+  border-radius: 20px;
+  position: relative;
+  transform-style: preserve-3d;
+  background: transparent;
+  color: white;
+}
+
+.card-front,
+.card-back {
+  position: absolute;
+  inset: 0;
+  border-radius: 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 30px;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.card-front {
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.card-back {
+  transform: rotateY(180deg);
+  background: #153c2c;
+  border: 1px solid #d7b77a;
+}
+
+.card-red .card-front { background: linear-gradient(135deg, #9e263b, #d04c5a); }
+.card-blue .card-front { background: linear-gradient(135deg, #245779, #4b91b5); }
+.card-green .card-front { background: linear-gradient(135deg, #175b3a, #2c8c5c); }
+.card-purple .card-front { background: linear-gradient(135deg, #56336f, #8c5ca1); }
+
+.card-emoji {
+  font-size: 55px;
+  margin-bottom: 18px;
+}
+
+.card-front h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 28px;
+  margin-bottom: 20px;
+}
+
+.card-front > span:last-child,
+.card-back > span:last-child {
+  font-size: 12px;
+  letter-spacing: 1px;
+}
+
+.card-back h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 25px;
+  margin-bottom: 12px;
+}
+
+.card-back p {
+  line-height: 1.8;
+  color: #d2ddd5;
+  margin-bottom: 20px;
+}
+
+/* SURPRISE */
+
+.big-gift {
+  width: 220px;
+  height: 220px;
+  background: linear-gradient(135deg, #d33e50, #9e2034);
+  color: #f4d37c;
+  border: 4px solid #f4d37c;
+  border-radius: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 10px;
+  position: relative;
+  box-shadow: 0 20px 55px rgba(211, 62, 80, 0.22);
+}
+
+.big-gift-bow {
+  position: absolute;
+  top: -40px;
+  font-size: 55px;
+}
+
+.gift-click-text {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.surprise-result {
+  max-width: 620px;
+}
+
+.result-emoji {
+  font-size: 65px;
+  margin-bottom: 15px;
+}
+
+.result-sparkle {
+  color: #d7b77a;
+}
+
+.confetti-area {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.confetti {
+  position: absolute;
+  top: 55%;
+  width: 9px;
+  height: 15px;
+  border-radius: 2px;
+}
+
+.text-btn {
+  margin-top: 25px;
+  color: #d7b77a;
+  background: transparent;
+  border: 0;
+  text-decoration: underline;
+}
+
+/* PERSONAL GREETING */
+
+.greeting-form {
+  width: 100%;
+  max-width: 470px;
+  padding: 45px;
+  background: #102d23;
+  border: 1px solid rgba(215, 183, 122, 0.3);
+  border-radius: 22px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+}
+
+.greeting-icon {
+  font-size: 55px;
+}
+
+.greeting-form label {
+  color: #e8dfce;
+  font-weight: 600;
+}
+
+.greeting-form input {
+  width: 100%;
+  padding: 15px 18px;
+  border-radius: 10px;
+  border: 1px solid #476656;
+  outline: none;
+  background: #071b18;
+  color: white;
+}
+
+.greeting-form input:focus {
+  border-color: #d7b77a;
+}
+
+.greeting-form .primary-btn {
+  width: 100%;
+}
+
+.personal-greeting {
+  max-width: 650px;
+}
+
+.greeting-decoration {
+  font-size: 35px;
+  margin: 18px 0;
+}
+
+.greeting-heart {
+  color: #df6877;
+  margin-bottom: 15px;
+}
+
+.personal-greeting h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 45px;
+  color: #d7b77a;
+  margin: 15px 0;
+}
+
+.personal-greeting h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 27px;
+  margin-bottom: 18px;
+}
+
+.personal-greeting p {
+  color: #c5d0c9;
+  line-height: 1.9;
+  margin-bottom: 25px;
+}
+
+/* FOOTER */
+
+.footer {
+  background: #04130f;
+  border-top: 1px solid rgba(215, 183, 122, 0.15);
+  padding: 40px 20px 25px;
+  text-align: center;
+}
+
+.footer-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  font-family: 'Playfair Display', serif;
+  font-size: 21px;
+  color: #d7b77a;
+  font-weight: 700;
+}
+
+.footer p {
+  color: #aebdb3;
+  font-size: 13px;
+  margin: 15px 0 25px;
+}
+
+.footer-bottom {
+  padding-top: 20px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  color: #82958a;
+  font-size: 11px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+}
+
+.footer-bottom svg {
+  color: #d95a68;
+}
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 900px) {
+  .hero {
+    padding: 75px 7%;
+  }
+
+  .hero-gift {
+    width: 260px;
+    height: 260px;
+  }
+
+  .gift-emoji {
+    font-size: 145px;
+  }
+
+  .feature-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .nav-links {
+    gap: 15px;
+  }
+}
+
+@media (max-width: 700px) {
+  .navbar {
+    height: 70px;
+    padding: 0 5%;
+  }
+
+  .brand {
+    font-size: 18px;
+  }
+
+  .menu-toggle {
+    display: block;
+  }
+
+  .nav-links {
+    display: none;
+    position: absolute;
+    top: 70px;
+    left: 0;
+    width: 100%;
+    padding: 25px;
+    background: #0a211b;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 20px;
+    border-bottom: 1px solid rgba(215, 183, 122, 0.2);
+  }
+
+  .nav-links.show-menu {
+    display: flex;
+  }
+
+  .nav-links > a {
+    padding: 5px;
+  }
+
+  .nav-links .nav-surprise {
+    text-align: center;
+  }
+
+  .hero {
+    min-height: auto;
+    padding: 75px 7% 55px;
+    flex-direction: column;
+    text-align: center;
+    gap: 30px;
+  }
+
+  .hero-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .hero h1 {
+    font-size: 46px;
+  }
+
+  .hero-content > p {
+    font-size: 14px;
+  }
+
+  .hero-gift {
+    height: 230px;
+  }
+
+  .gift-emoji {
+    font-size: 140px;
+  }
+
+  .welcome-section,
+  .page-container {
+    padding: 65px 6%;
+  }
+
+  .feature-grid,
+  .gift-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+  }
+
+  .feature-card {
+    padding: 22px;
+  }
+
+  .feature-card h3 {
+    font-size: 18px;
+  }
+
+  .cards-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .wish-card,
+  .joke-card,
+  .surprise-result,
+  .personal-greeting {
+    padding: 40px 25px;
+  }
+}
+
+@media (max-width: 430px) {
+  .hero h1 {
+    font-size: 39px;
+  }
+
+  .feature-grid,
+  .gift-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .feature-card {
+    text-align: center;
+  }
+
+  .feature-card > span {
+    justify-content: center;
+  }
+
+  .gift-card {
+    max-width: 300px;
+    width: 100%;
+    margin: auto;
+  }
+
+  .greeting-form {
+    padding: 30px 20px;
+  }
+
+  .personal-greeting h2 {
+    font-size: 35px;
+  }
+
+  .section-heading h1 {
+    font-size: 30px;
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 85px;
+}
+
+#gifts,
+#wishes,
+#jokes,
+#cards,
+#surprise,
+#greeting {
+  scroll-margin-top: 85px;
+}
+
+
+/* ==================================
+   CHRISTMAS MAGIC - GLOBAL EFFECTS
+================================== */
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 90px;
+}
+
+body {
+  background: #061a14;
+  color: #fffaf0;
+}
+
+/* Make page sections look more polished */
+
+.page-container,
+.welcome-section {
+  position: relative;
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(35, 112, 72, 0.16), transparent 60%),
+    #071b16;
+}
+
+.section-heading h1,
+.section-heading h2,
+.feature-card h3 {
+  color: #fff4dc;
+}
+
+.section-label,
+.eyebrow {
+  color: #f1c978;
+}
+
+/* ==================================
+   SNOWFALL
+================================== */
+
+.snow-container {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 30;
+}
+
+.snowflake {
+  position: absolute;
+  top: -30px;
+  color: #ffffff;
+  opacity: 0;
+  text-shadow: 0 0 8px #ffffff;
+  animation-name: snow-fall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  will-change: transform;
+}
+
+@keyframes snow-fall {
+  0% {
+    transform: translate3d(0, -30px, 0) rotate(0deg);
+    opacity: 0;
+  }
+
+  10% {
+    opacity: 0.85;
+  }
+
+  50% {
+    transform: translate3d(35px, 50vh, 0) rotate(180deg);
+    opacity: 0.8;
+  }
+
+  90% {
+    opacity: 0.7;
+  }
+
+  100% {
+    transform: translate3d(-25px, 110vh, 0) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+/* ==================================
+   CHRISTMAS FAIRY LIGHTS
+================================== */
+
+.christmas-lights {
+  position: fixed;
+  top: 77px;
+  left: 0;
+  width: 100%;
+  height: 40px;
+  display: flex;
+  justify-content: space-around;
+  align-items: flex-start;
+  pointer-events: none;
+  z-index: 40;
+}
+
+.light-wire {
+  position: relative;
+  width: 2px;
+  height: 18px;
+  background: #52634d;
+  display: flex;
+  justify-content: center;
+}
+
+.light-wire:nth-child(odd) {
+  height: 24px;
+}
+
+.light-bulb {
+  position: absolute;
+  bottom: -9px;
+  width: 12px;
+  height: 15px;
+  border-radius: 50% 50% 45% 45%;
+  background: #f5dc75;
+  box-shadow: 0 0 12px #f5dc75, 0 0 22px #f5dc75;
+  animation: bulb-glow 1.5s infinite alternate;
+}
+
+.light-wire:nth-child(4n + 1) .light-bulb {
+  background: #ff5368;
+  box-shadow: 0 0 12px #ff5368, 0 0 22px #ff5368;
+  animation-delay: 0.3s;
+}
+
+.light-wire:nth-child(4n + 2) .light-bulb {
+  background: #54e69a;
+  box-shadow: 0 0 12px #54e69a, 0 0 22px #54e69a;
+  animation-delay: 0.7s;
+}
+
+.light-wire:nth-child(4n + 3) .light-bulb {
+  background: #66caff;
+  box-shadow: 0 0 12px #66caff, 0 0 22px #66caff;
+  animation-delay: 0.5s;
+}
+
+.light-wire:nth-child(4n) .light-bulb {
+  background: #f5dc75;
+  box-shadow: 0 0 12px #f5dc75, 0 0 22px #f5dc75;
+  animation-delay: 0.9s;
+}
+
+@keyframes bulb-glow {
+  from {
+    opacity: 0.55;
+    transform: scale(0.85);
+    filter: brightness(0.8);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1.15);
+    filter: brightness(1.4);
+  }
+}
+
+.christmas-lights.lights-off .light-bulb {
+  animation: none;
+  opacity: 0.2;
+  box-shadow: none;
+  filter: grayscale(1);
+}
+
+/* ==================================
+   LIGHTS TOGGLE BUTTON
+================================== */
+
+.lights-toggle {
+  position: fixed;
+  left: 20px;
+  bottom: 22px;
+  z-index: 65;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  border: 1px solid rgba(241, 201, 120, 0.5);
+  background: rgba(11, 43, 31, 0.94);
+  color: #f1c978;
+  padding: 12px 17px;
+  border-radius: 30px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 5px 25px rgba(0, 0, 0, 0.3);
+  transition: 0.3s;
+}
+
+.lights-toggle:hover {
+  transform: translateY(-4px);
+  background: #174a32;
+}
+
+/* ==================================
+   FLYING SANTA
+================================== */
+
+.flying-santa {
+  position: fixed;
+  top: 125px;
+  left: -180px;
+  z-index: 25;
+  font-size: 48px;
+  white-space: nowrap;
+  pointer-events: none;
+  animation: santa-flight 18s linear infinite;
+  filter: drop-shadow(0 5px 8px rgba(0, 0, 0, 0.4));
+}
+
+@keyframes santa-flight {
+  0% {
+    transform: translateX(-180px) translateY(0) rotate(-5deg);
+  }
+
+  25% {
+    transform: translateX(30vw) translateY(-45px) rotate(3deg);
+  }
+
+  50% {
+    transform: translateX(60vw) translateY(10px) rotate(-3deg);
+  }
+
+  75% {
+    transform: translateX(100vw) translateY(-35px) rotate(4deg);
+  }
+
+  100% {
+    transform: translateX(125vw) translateY(0) rotate(-5deg);
+  }
+}
+
+/* ==================================
+   FLOATING SPARKLES
+================================== */
+
+.sparkle-container {
+  position: fixed;
+  inset: 0;
+  z-index: 22;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.floating-sparkle {
+  position: absolute;
+  color: #ffe7a3;
+  font-size: 20px;
+  animation: sparkle-twinkle 3s ease-in-out infinite;
+  text-shadow: 0 0 12px #f9d783;
+}
+
+@keyframes sparkle-twinkle {
+  0%, 100% {
+    opacity: 0.2;
+    transform: scale(0.5) rotate(0deg);
+  }
+
+  50% {
+    opacity: 1;
+    transform: scale(1.4) rotate(90deg);
+  }
+}
+
+/* ==================================
+   FLOATING CHRISTMAS TREE
+================================== */
+
+.floating-tree {
+  position: fixed;
+  bottom: 15px;
+  right: 22px;
+  z-index: 45;
+  width: 120px;
+  text-align: center;
+  pointer-events: none;
+  animation: tree-bounce 4s ease-in-out infinite;
+}
+
+.tree-emoji {
+  font-size: 78px;
+  filter: drop-shadow(0 5px 12px rgba(0, 0, 0, 0.5));
+}
+
+.tree-star {
+  font-size: 22px;
+  color: #ffdf72;
+  margin-bottom: -10px;
+  animation: tree-star-glow 1.5s ease-in-out infinite alternate;
+}
+
+.tree-gifts {
+  font-size: 19px;
+  margin-top: -10px;
+}
+
+@keyframes tree-bounce {
+  0%, 100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+@keyframes tree-star-glow {
+  from {
+    filter: drop-shadow(0 0 2px gold);
+    transform: scale(0.9);
+  }
+
+  to {
+    filter: drop-shadow(0 0 12px gold);
+    transform: scale(1.2);
+  }
+}
+
+/* ==================================
+   BETTER CARDS AND BUTTONS
+================================== */
+
+.feature-card,
+.gift-card,
+.wish-card,
+.joke-card,
+.gift-modal,
+.personal-greeting,
+.greeting-form {
+  backdrop-filter: blur(12px);
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.18);
+}
+
+.feature-card {
+  background: linear-gradient(145deg, #153b2c, #0d281e);
+  border: 1px solid rgba(230, 197, 126, 0.18);
+}
+
+.feature-card:hover {
+  box-shadow: 0 15px 40px rgba(215, 183, 122, 0.12);
+}
+
+.primary-btn {
+  background: linear-gradient(135deg, #f3d38c, #c89b4e);
+  color: #14251a;
+}
+
+.primary-btn:hover {
+  box-shadow: 0 0 25px rgba(231, 191, 105, 0.35);
+}
+
+.page-heading {
+  position: relative;
+  z-index: 1;
+}
+
+/* ==================================
+   MOBILE RESPONSIVE
+================================== */
+
+@media (max-width: 700px) {
+  .christmas-lights {
+    top: 70px;
+  }
+
+  .flying-santa {
+    font-size: 34px;
+    top: 115px;
+    animation-duration: 13s;
+  }
+
+  .floating-tree {
+    right: 5px;
+    bottom: 80px;
+    transform: scale(0.75);
+    transform-origin: bottom right;
+  }
+
+  .lights-toggle {
+    left: 10px;
+    bottom: 12px;
+    padding: 10px 13px;
+    font-size: 11px;
+  }
+
+  .snowflake {
+    font-size: 11px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .snowflake,
+  .flying-santa,
+  .floating-sparkle,
+  .floating-tree,
+  .tree-star,
+  .light-bulb {
+    animation-duration: 0.01ms;
+    animation-iteration-count: 1;
+  }
+}
+
+.home-christmas-tree {
+  position: absolute;
+  bottom: 55px;
+  left: 0;
+  font-size: 65px;
+  animation: tree-bounce 3s infinite ease-in-out;
+}
+
+.home-santa {
+  position: absolute;
+  top: 20px;
+  right: 0;
+  font-size: 48px;
+  animation: santa-wave 2s infinite ease-in-out;
+}
+
+@keyframes santa-wave {
+  0%, 100% {
+    transform: rotate(-8deg) translateY(0);
+  }
+
+  50% {
+    transform: rotate(8deg) translateY(-12px);
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 90px;
+}
+
+.feature-card {
+  cursor: pointer;
+  text-decoration: none;
+  color: inherit;
+}
+
+
+/* =================================
+   FIX PAGE ALIGNMENT
+================================= */
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  min-height: 100%;
+  margin: 0;
+}
+
+body {
+  overflow-x: hidden;
+}
+
+.page-container {
+  width: 100%;
+  min-height: 75vh;
+  padding: 90px 5%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+}
+
+.page-heading {
+  width: 100%;
+  max-width: 900px;
+  margin: 0 auto 55px;
+  text-align: center;
+}
+
+/* =================================
+   CHRISTMAS CARDS ALIGNMENT
+================================= */
+
+.cards-grid {
+  width: 100%;
+  max-width: 1250px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 28px;
+  align-self: center;
+}
+
+.card-scene {
+  width: 100%;
+  min-width: 0;
+  min-height: 300px;
+}
+
+.christmas-card {
+  width: 100%;
+  height: 300px;
+}
+
+/* =================================
+   GIFTS ALIGNMENT
+================================= */
+
+.gift-grid {
+  width: 100%;
+  max-width: 1250px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 28px;
+  align-self: center;
+}
+
+.gift-card {
+  width: 100%;
+  min-width: 0;
+  min-height: 300px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* =================================
+   OTHER CONTENT ALIGNMENT
+================================= */
+
+.feature-grid {
+  width: 100%;
+  max-width: 1250px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 25px;
+}
+
+.wish-card,
+.joke-card,
+.surprise-result,
+.personal-greeting,
+.greeting-form {
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* =================================
+   RESPONSIVE ALIGNMENT
+================================= */
+
+@media (max-width: 850px) {
+  .page-container {
+    padding: 75px 5%;
+  }
+
+  .cards-grid,
+  .gift-grid,
+  .feature-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 550px) {
+  .page-container {
+    padding: 60px 18px;
+  }
+
+  .cards-grid,
+  .gift-grid,
+  .feature-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .card-scene {
+    min-height: 270px;
+  }
+
+  .christmas-card {
+    height: 270px;
+  }
+
+  .gift-card {
+    max-width: 350px;
+    margin: 0 auto;
+  }
+}
